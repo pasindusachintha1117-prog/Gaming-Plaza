@@ -390,6 +390,19 @@
                 <input type="text" id="custPhone" placeholder="Phone Number (දුරකථන අංකය)" required>
                 <textarea id="custAddress" rows="2" placeholder="Delivery Address (ලිපිනය)" required></textarea>
                 <input type="text" id="custModel" placeholder="Your Email (උදා: Costerme@gamil.com)">
+                <select id="paymentMethod" onchange="toggleBankDetails()" style="padding: 0.7rem; border-radius: 6px; border: 1px solid var(--border); background: var(--bg-dark); color: var(--text-main); width: 100%;">
+    <option value="Cash on Delivery (COD)">Cash on Delivery (COD)</option>
+    <option value="Bank Transfer">Bank Transfer</option>
+</select>
+
+<div id="bankDetails" style="display:none; background: #1e2533; padding: 0.8rem; border-radius: 6px; font-size: 0.85rem; border: 1px solid var(--primary); margin-top: 0.3rem;">
+    <strong>Bank Details:</strong><br>
+    Bank: <em>SAMPATH BANK</em><br>
+    Account Name: <em>EGPASI BANDARA</em><br>
+    Account No: <em>1007 5525 9103</em><br>
+    Branch: <em>KANDY BRANCH</em><br>
+    <small style="color: var(--accent);">*Payment එක කළ පසු payment receipt එක Whatsapp එවන්න.</small>
+</div>
                 <button class="whatsapp-btn" onclick="checkoutWhatsApp()">Order via WhatsApp</button>
             </div>
         </div>
@@ -575,6 +588,11 @@
         function closeCart() {
             document.getElementById('cartModal').style.display = 'none';
         }
+        function toggleBankDetails() {
+    const method = document.getElementById('paymentMethod').value;
+    const bankBox = document.getElementById('bankDetails');
+    bankBox.style.display = (method === 'Bank Transfer') ? 'block' : 'none';
+}
 
         function checkoutWhatsApp() {
             if (cart.length === 0) {
@@ -586,6 +604,7 @@
             const phone = document.getElementById('custPhone').value.trim();
             const address = document.getElementById('custAddress').value.trim();
             const model = document.getElementById('custModel').value.trim();
+            const payment = document.getElementById('paymentMethod').value;
 
             if (!name || !phone || !address) {
                 alert("Please fill in your Name, Phone Number, and Address.");
@@ -608,6 +627,7 @@
             message += `Phone: ${phone}\n`;
             message += `Address: ${address}\n`;
             if (model) message += `Phone Model: ${model}\n`;
+            message += `Payment Method: ${payment}\n`;
 
             const url = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(message)}`;
             window.open(url, '_blank');
