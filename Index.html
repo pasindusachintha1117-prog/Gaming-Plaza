@@ -3,17 +3,17 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>GAMING PLAZA | Phone Accessories & Gaming Gear</title>
+    <title>GAMING PLAZA | Phone Accessories</title>
     <style>
         :root {
-            --bg-dark: #0b0e14;
-            --bg-card: #151a23;
-            --primary: #00f2fe;
-            --secondary: #4facfe;
-            --accent: #00e676;
-            --text-main: #ffffff;
+            --bg-dark: #0f172a;
+            --card-bg: #1e293b;
+            --primary: #3b82f6;
+            --primary-hover: #2563eb;
+            --accent: #10b981;
+            --text-main: #f8fafc;
             --text-muted: #94a3b8;
-            --border: #262f3f;
+            --border: #334155;
         }
 
         * {
@@ -29,34 +29,34 @@
             line-height: 1.6;
         }
 
-        /* Header */
         header {
-            background: rgba(11, 14, 20, 0.95);
-            backdrop-filter: blur(10px);
-            padding: 1rem 5%;
-            position: sticky;
-            top: 0;
-            z-index: 100;
+            background-color: rgba(15, 23, 42, 0.95);
             border-bottom: 1px solid var(--border);
+            padding: 1rem 5%;
             display: flex;
             justify-content: space-between;
             align-items: center;
+            position: sticky;
+            top: 0;
+            z-index: 100;
         }
 
-        .logo {
+        .logo h1 {
             font-size: 1.5rem;
-            font-weight: 800;
+            color: var(--primary);
             letter-spacing: 1px;
-            background: linear-gradient(90deg, var(--primary), var(--secondary));
-            -webkit-background-clip: text;
-            -webkit-text-fill-color: transparent;
+        }
+
+        .logo p {
+            font-size: 0.75rem;
+            color: var(--text-muted);
         }
 
         .cart-btn {
-            background: var(--bg-card);
-            border: 1px solid var(--primary);
-            color: var(--text-main);
-            padding: 0.5rem 1rem;
+            background: var(--primary);
+            color: white;
+            border: none;
+            padding: 0.6rem 1.2rem;
             border-radius: 8px;
             cursor: pointer;
             font-weight: 600;
@@ -67,139 +67,86 @@
         }
 
         .cart-btn:hover {
-            background: var(--primary);
-            color: #000;
+            background: var(--primary-hover);
         }
 
-        .cart-count {
-            background: var(--accent);
-            color: #000;
-            padding: 2px 7px;
-            border-radius: 50%;
-            font-size: 0.8rem;
-            font-weight: bold;
-        }
-
-        /* Hero Section */
         .hero {
             text-align: center;
-            padding: 4rem 5% 3rem;
-            background: radial-gradient(circle at top, #1a2333 0%, var(--bg-dark) 70%);
+            padding: 3rem 5%;
+            background: linear-gradient(135deg, #1e293b 0%, #0f172a 100%);
+            border-bottom: 1px solid var(--border);
         }
 
-        .hero h1 {
-            font-size: 2.5rem;
-            margin-bottom: 0.8rem;
+        .hero h2 {
+            font-size: 2rem;
+            margin-bottom: 0.5rem;
         }
 
         .hero p {
             color: var(--text-muted);
-            max-width: 600px;
-            margin: 0 auto 1.5rem;
-        }
-
-        .badge {
-            display: inline-block;
-            background: rgba(0, 242, 254, 0.1);
-            color: var(--primary);
-            padding: 0.4rem 1rem;
-            border-radius: 20px;
-            font-size: 0.85rem;
-            font-weight: 600;
-            margin-bottom: 1rem;
-            border: 1px solid rgba(0, 242, 254, 0.3);
-        }
-
-        /* Search & Filter */
-        .controls {
-            padding: 1rem 5%;
-            display: flex;
-            flex-wrap: wrap;
-            gap: 1rem;
-            justify-content: space-between;
-            align-items: center;
-            max-width: 1200px;
-            margin: 0 auto;
-        }
-
-        .search-box {
-            flex: 1;
-            min-width: 250px;
-            padding: 0.7rem 1rem;
-            border-radius: 8px;
-            border: 1px solid var(--border);
-            background: var(--bg-card);
-            color: var(--text-main);
-            outline: none;
+            margin-bottom: 1.5rem;
         }
 
         .categories {
             display: flex;
-            gap: 0.5rem;
+            justify-content: center;
             flex-wrap: wrap;
+            gap: 10px;
+            padding: 1.5rem 5%;
         }
 
         .cat-btn {
-            padding: 0.5rem 1rem;
-            border-radius: 8px;
+            background: var(--card-bg);
+            color: var(--text-main);
             border: 1px solid var(--border);
-            background: var(--bg-card);
-            color: var(--text-muted);
+            padding: 0.5rem 1.2rem;
+            border-radius: 20px;
             cursor: pointer;
-            transition: 0.2s;
+            transition: 0.3s;
         }
 
         .cat-btn.active, .cat-btn:hover {
             background: var(--primary);
-            color: #000;
-            font-weight: 600;
             border-color: var(--primary);
         }
 
-        /* Product Grid */
-        .products-container {
-            max-width: 1200px;
-            margin: 1.5rem auto 4rem;
-            padding: 0 5%;
+        .products {
             display: grid;
-            grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+            grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
             gap: 1.5rem;
+            padding: 1rem 5% 4rem;
         }
 
         .product-card {
-            background: var(--bg-card);
+            background: var(--card-bg);
             border: 1px solid var(--border);
             border-radius: 12px;
-            overflow: hidden;
-            transition: transform 0.3s, border-color 0.3s;
+            padding: 1rem;
             display: flex;
             flex-direction: column;
+            justify-content: space-between;
+            transition: transform 0.2s;
         }
 
         .product-card:hover {
-            transform: translateY(-5px);
+            transform: translateY(-4px);
             border-color: var(--primary);
         }
 
         .product-img {
             width: 100%;
-            height: 200px;
+            height: 180px;
             object-fit: cover;
-            background: #1e2533;
-        }
-
-        .product-info {
-            padding: 1.2rem;
-            flex: 1;
-            display: flex;
-            flex-direction: column;
+            border-radius: 8px;
+            background-color: #0f172a;
+            margin-bottom: 1rem;
         }
 
         .product-cat {
             font-size: 0.75rem;
-            color: var(--primary);
+            color: var(--accent);
             text-transform: uppercase;
-            font-weight: 600;
+            font-weight: bold;
         }
 
         .product-title {
@@ -207,62 +154,47 @@
             margin: 0.3rem 0;
         }
 
-        .product-desc {
-            font-size: 0.85rem;
-            color: var(--text-muted);
+        .product-price {
+            font-size: 1.2rem;
+            font-weight: bold;
+            color: var(--primary);
             margin-bottom: 1rem;
-            flex: 1;
-        }
-
-        .product-bottom {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            margin-top: auto;
-        }
-
-        .price {
-            font-size: 1.15rem;
-            font-weight: 700;
-            color: var(--accent);
         }
 
         .add-btn {
-            background: linear-gradient(90deg, var(--primary), var(--secondary));
-            color: #000;
+            width: 100%;
+            padding: 0.7rem;
+            background: var(--primary);
+            color: white;
             border: none;
-            padding: 0.5rem 1rem;
-            border-radius: 6px;
-            font-weight: 700;
+            border-radius: 8px;
             cursor: pointer;
+            font-weight: 600;
             transition: 0.2s;
         }
 
         .add-btn:hover {
-            opacity: 0.9;
+            background: var(--primary-hover);
         }
 
         /* Cart Modal */
-        .modal {
+        .modal-overlay {
             display: none;
             position: fixed;
-            top: 0;
-            left: 0;
-            width: 100%;
-            height: 100%;
-            background: rgba(0,0,0,0.8);
+            top: 0; left: 0; right: 0; bottom: 0;
+            background: rgba(0, 0, 0, 0.75);
             z-index: 200;
             justify-content: center;
             align-items: center;
             padding: 1rem;
         }
 
-        .modal-content {
-            background: var(--bg-card);
-            border: 1px solid var(--border);
-            border-radius: 12px;
+        .modal {
+            background: var(--card-bg);
             width: 100%;
             max-width: 500px;
+            border-radius: 12px;
+            border: 1px solid var(--border);
             max-height: 90vh;
             overflow-y: auto;
             padding: 1.5rem;
@@ -273,7 +205,7 @@
             justify-content: space-between;
             align-items: center;
             border-bottom: 1px solid var(--border);
-            padding-bottom: 1rem;
+            padding-bottom: 0.8rem;
             margin-bottom: 1rem;
         }
 
@@ -289,282 +221,333 @@
             display: flex;
             justify-content: space-between;
             align-items: center;
-            padding: 0.8rem 0;
+            padding: 0.7rem 0;
             border-bottom: 1px solid var(--border);
         }
 
-        .qty-controls button {
-            background: var(--bg-dark);
-            color: var(--text-main);
-            border: 1px solid var(--border);
-            width: 26px;
-            height: 26px;
-            border-radius: 4px;
-            cursor: pointer;
+        .cart-item-info h4 {
+            font-size: 0.95rem;
         }
 
-        .customer-form {
-            margin-top: 1.2rem;
+        .cart-item-info p {
+            font-size: 0.85rem;
+            color: var(--text-muted);
+        }
+
+        .remove-btn {
+            background: #ef4444;
+            color: white;
+            border: none;
+            padding: 0.3rem 0.6rem;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 0.8rem;
+        }
+
+        .cart-total {
+            font-size: 1.2rem;
+            font-weight: bold;
+            text-align: right;
+            margin: 1rem 0;
+            color: var(--accent);
+        }
+
+        .checkout-form {
             display: flex;
             flex-direction: column;
             gap: 0.8rem;
         }
 
-        .customer-form input, .customer-form textarea {
+        .checkout-form input, 
+        .checkout-form textarea, 
+        .checkout-form select {
+            width: 100%;
             padding: 0.7rem;
             border-radius: 6px;
             border: 1px solid var(--border);
             background: var(--bg-dark);
             color: var(--text-main);
-            width: 100%;
+            font-size: 0.95rem;
+        }
+
+        .bank-details-box {
+            display: none;
+            background: #172033;
+            padding: 0.9rem;
+            border-radius: 6px;
+            font-size: 0.85rem;
+            border: 1px solid var(--primary);
+            line-height: 1.55;
+        }
+
+        .copy-bank-btn {
+            margin-top: 0.6rem;
+            background: #334155;
+            color: #f8fafc;
+            border: 1px solid var(--primary);
+            padding: 0.45rem 0.75rem;
+            border-radius: 6px;
+            font-size: 0.8rem;
+            font-weight: 600;
+            cursor: pointer;
+        }
+
+        .copy-bank-btn:hover {
+            background: var(--primary);
         }
 
         .whatsapp-btn {
-            background: #25D366;
-            color: #000;
-            font-weight: 800;
-            border: none;
-            padding: 0.9rem;
-            border-radius: 8px;
-            cursor: pointer;
-            font-size: 1rem;
-            margin-top: 0.5rem;
             width: 100%;
+            padding: 0.9rem;
+            background: #25D366;
+            color: #fff;
+            border: none;
+            border-radius: 8px;
+            font-size: 1rem;
+            font-weight: bold;
+            cursor: pointer;
+            margin-top: 0.5rem;
+            transition: 0.2s;
+        }
+
+        .whatsapp-btn:hover {
+            background: #1ebe5d;
         }
 
         footer {
             text-align: center;
-            padding: 2rem 5%;
+            padding: 1.5rem;
             border-top: 1px solid var(--border);
             color: var(--text-muted);
-            font-size: 0.9rem;
-        }
-
-        @media (max-width: 600px) {
-            .hero h1 { font-size: 1.8rem; }
+            font-size: 0.85rem;
         }
     </style>
 </head>
 <body>
 
     <header>
-        <div class="logo">GAMING PLAZA</div>
+        <div class="logo">
+            <h1>GAMING PLAZA</h1>
+            <p>Make your choice the best choice</p>
+        </div>
         <button class="cart-btn" onclick="openCart()">
-            🛒 Cart <span class="cart-count" id="cart-count">0</span>
+            🛒 Cart (<span id="cartCount">0</span>)
         </button>
     </header>
 
     <section class="hero">
-        <span class="badge">Island-wide Cash on Delivery Available</span>
-        <h1>Level Up Your Mobile Experience</h1>
-        <p>All kinds of premium Phone Accessories, Fast Chargers, Gaming Triggers, Covers & Audio Gear at the best prices in Sri Lanka.</p>
+        <h2>Quality Phone & Gaming Accessories</h2>
+        <p>Fast Island-wide Delivery | Order easily via WhatsApp</p>
     </section>
 
-    <div class="controls">
-        <input type="text" class="search-box" id="searchInput" placeholder="Search phone accessories..." onkeyup="filterProducts()">
-        <div class="categories">
-            <button class="cat-btn active" onclick="filterCategory('All', this)">All</button>
-            <button class="cat-btn" onclick="filterCategory('Covers & Protection', this)">Covers & Glass</button>
-            <button class="cat-btn" onclick="filterCategory('Chargers & Cables', this)">Chargers & Cables</button>
-            <button class="cat-btn" onclick="filterCategory('Audio & Earbuds', this)">Audio</button>
-            <button class="cat-btn" onclick="filterCategory('Gaming Gear', this)">Gaming Gear</button>
-        </div>
+    <div class="categories">
+        <button class="cat-btn active" onclick="filterProducts('All', this)">All</button>
+        <button class="cat-btn" onclick="filterProducts('Chargers', this)">Chargers & Cables</button>
+        <button class="cat-btn" onclick="filterProducts('Audio', this)">Headsets & Earbuds</button>
+        <button class="cat-btn" onclick="filterProducts('Gaming', this)">Gaming Gear</button>
+        <button class="cat-btn" onclick="filterProducts('Covers', this)">Back Covers</button>
     </div>
 
-    <div class="products-container" id="products-grid"></div>
+    <main class="products" id="productGrid"></main>
 
     <!-- Cart Modal -->
-    <div class="modal" id="cartModal">
-        <div class="modal-content">
+    <div class="modal-overlay" id="cartModal">
+        <div class="modal">
             <div class="modal-header">
-                <h3>Your Order Cart</h3>
+                <h3>Your Shopping Cart</h3>
                 <button class="close-btn" onclick="closeCart()">×</button>
             </div>
-            <div id="cart-items"></div>
-            <div style="margin-top: 1rem; font-size: 1.2rem; font-weight: bold; text-align: right;">
-                Total: Rs. <span id="cart-total">0</span>
-            </div>
+            <div id="cartItems"></div>
+            <div class="cart-total">Total: Rs. <span id="cartTotal">0</span></div>
 
-            <div class="customer-form">
-                <input type="text" id="custName" placeholder="Your Name (නම)" required>
-                <input type="text" id="custPhone" placeholder="Phone Number (දුරකථන අංකය)" required>
-                <textarea id="custAddress" rows="2" placeholder="Delivery Address (ලිපිනය)" required></textarea>
-                <input type="text" id="custModel" placeholder="Your Email (උදා: Costerme@gamil.com)">
-                <button class="whatsapp-btn" onclick="checkoutWhatsApp()">Order via WhatsApp</button>
+            <div class="checkout-form">
+                <input type="text" id="custName" placeholder="Your Name (ඔබේ නම)" required>
+                <input type="text" id="custAddress" placeholder="Delivery Address (ලිපිනය)" required>
+                <input type="tel" id="custPhone" placeholder="Phone Number (දුරකථන අංකය)" required>
+
+                <label for="paymentMethod" style="font-size: 0.85rem; color: var(--text-muted); margin-top: 0.2rem;">Payment Method (ගෙවීම් ක්‍රමය):</label>
+                <select id="paymentMethod" onchange="toggleBankDetails()">
+                    <option value="Cash on Delivery (COD)">Cash on Delivery (භාණ්ඩය ලැබුණු පසු ගෙවන්න)</option>
+                    <option value="Bank Transfer">Bank Transfer (බැංකු තැන්පතු)</option>
+                </select>
+
+                <div id="bankDetails" class="bank-details-box">
+                    <strong>Bank Transfer Details:</strong><br>
+                    Bank: <span id="bankNameText">Sampath Bank</span><br>
+                    Account Name: <span id="bankAccNameText">EGPASI BANDARA</span><br>
+                    Account No: <span id="bankAccNoText">100755259103</span><br>
+                    Branch: <span id="bankBranchText">Kandy</span><br>
+                    <button type="button" class="copy-bank-btn" onclick="copyBankDetails()">Copy Bank Details</button><br>
+                    <small style="color: var(--accent);">*Order එක WhatsApp කළ පසු payment receipt එක එවන්න.</small>
+                </div>
+
+                <button class="whatsapp-btn" onclick="checkoutWhatsApp()">
+                    Order via WhatsApp
+                </button>
             </div>
         </div>
     </div>
 
     <footer>
-        <p><strong>GAMING PLAZA</strong> — All Phone Accessories</p>
-        <p>WhatsApp / Hotline: 076 903 9472</p>
+        <p>© 2026 GAMING PLAZA | WhatsApp: 0769039472</p>
     </footer>
 
     <script>
-        const WHATSAPP_NUMBER = "94769039472";
+        const BANK_CONFIG = {
+            bankName: "Sampath Bank",
+            accountName: "EGPASI BANDARA",
+            accountNo: "100755259103",
+            branch: "Kandy"
+        };
 
-        // ඔබේ භාණ්ඩ සහ මිල ගණන් මෙතැනින් වෙනස් කරන්න / අලුතින් එකතු කරන්න
         const products = [
             {
                 id: 1,
-                name: "Armor Shockproof Back Cover",
-                category: "Covers & Protection",
-                price: 1250,
-                desc: "Heavy-duty protection with camera guard for all popular models.",
-                img: "https://images.unsplash.com/photo-1601593346740-925612772716?auto=format&fit=crop&w=500&q=80"
+                name: "Fast Type-C Cable (65W)",
+                category: "Chargers",
+                price: 1200,
+                image: "https://via.placeholder.com/300x200/1e293b/3b82f6?text=Fast+Cable"
             },
             {
                 id: 2,
-                name: "65W Super Fast Charger + Cable",
-                category: "Chargers & Cables",
-                price: 2800,
-                desc: "High-speed Type-C / USB fast charging adapter with braided cable.",
-                img: "https://images.unsplash.com/photo-1583863788434-e58a36330cf0?auto=format&fit=crop&w=500&q=80"
+                name: "Gaming Earbuds Low Latency",
+                category: "Audio",
+                price: 4500,
+                image: "https://via.placeholder.com/300x200/1e293b/10b981?text=Gaming+Earbuds"
             },
             {
                 id: 3,
-                name: "Pro Gaming TWS Wireless Earbuds",
-                category: "Audio & Earbuds",
-                price: 3500,
-                desc: "Ultra-low latency gaming mode with RGB charging case & deep bass.",
-                img: "https://images.unsplash.com/photo-1590658268037-6bf12165a8df?auto=format&fit=crop&w=500&q=80"
+                name: "PUBG Finger Sleeves (Pair)",
+                category: "Gaming",
+                price: 350,
+                image: "https://via.placeholder.com/300x200/1e293b/f59e0b?text=Finger+Sleeves"
             },
             {
                 id: 4,
-                name: "PUBG / FreeFire Mobile Gaming Triggers",
-                category: "Gaming Gear",
-                price: 950,
-                desc: "High-sensitivity L1 R1 metal alloy triggers + anti-sweat finger sleeves.",
-                img: "https://images.unsplash.com/photo-1592840496694-26d035b52b48?auto=format&fit=crop&w=500&q=80"
+                name: "RGB Phone Cooling Fan",
+                category: "Gaming",
+                price: 2800,
+                image: "https://via.placeholder.com/300x200/1e293b/ef4444?text=Cooling+Fan"
             },
             {
                 id: 5,
-                name: "9D Full Glue Tempered Glass",
-                category: "Covers & Protection",
-                price: 650,
-                desc: "Edge-to-edge scratch-resistant screen protector with smooth touch.",
-                img: "https://images.unsplash.com/photo-1511707171634-5f897ff02aa9?auto=format&fit=crop&w=500&q=80"
+                name: "Silicone Back Cover",
+                category: "Covers",
+                price: 950,
+                image: "https://via.placeholder.com/300x200/1e293b/8b5cf6?text=Back+Cover"
             },
             {
                 id: 6,
-                name: "RGB Semiconductor Phone Cooler",
-                category: "Gaming Gear",
-                price: 2400,
-                desc: "Instant cooling fan for heavy gaming sessions without frame drops.",
-                img: "https://images.unsplash.com/photo-1542751371-adc38448a05e?auto=format&fit=crop&w=500&q=80"
-            },
-            {
-                id: 7,
-                name: "100W Braided Fast Charging Cable",
-                category: "Chargers & Cables",
-                price: 850,
-                desc: "Durable nylon braided cable (Type-C / Lightning / Micro USB).",
-                img: "https://images.unsplash.com/photo-1583394838336-acd977736f90?auto=format&fit=crop&w=500&q=80"
-            },
-            {
-                id: 8,
-                name: "Wired Gaming Handsfree with Mic",
-                category: "Audio & Earbuds",
-                price: 1100,
-                desc: "Clear voice chat and surround sound for competitive mobile gaming.",
-                img: "https://images.unsplash.com/photo-1505740420928-5e560c06d30e?auto=format&fit=crop&w=500&q=80"
+                name: "20W Fast Charger Adapter",
+                category: "Chargers",
+                price: 2500,
+                image: "https://via.placeholder.com/300x200/1e293b/06b6d4?text=20W+Adapter"
             }
         ];
 
         let cart = [];
-        let currentCategory = 'All';
 
-        function renderProducts() {
-            const grid = document.getElementById('products-grid');
-            const search = document.getElementById('searchInput').value.toLowerCase();
+        function applyBankConfig() {
+            document.getElementById('bankNameText').innerText = BANK_CONFIG.bankName;
+            document.getElementById('bankAccNameText').innerText = BANK_CONFIG.accountName;
+            document.getElementById('bankAccNoText').innerText = BANK_CONFIG.accountNo;
+            document.getElementById('bankBranchText').innerText = BANK_CONFIG.branch;
+        }
+
+        function copyBankDetails() {
+            const text = `Bank: ${BANK_CONFIG.bankName}\nAccount Name: ${BANK_CONFIG.accountName}\nAccount No: ${BANK_CONFIG.accountNo}\nBranch: ${BANK_CONFIG.branch}`;
+            if (navigator.clipboard && navigator.clipboard.writeText) {
+                navigator.clipboard.writeText(text).then(() => {
+                    alert("Bank details copied!");
+                }).catch(() => {
+                    alert(text);
+                });
+            } else {
+                alert(text);
+            }
+        }
+
+        function renderProducts(filter = 'All') {
+            const grid = document.getElementById('productGrid');
             grid.innerHTML = '';
 
-            const filtered = products.filter(p => {
-                const matchCat = currentCategory === 'All' || p.category === currentCategory;
-                const matchSearch = p.name.toLowerCase().includes(search) || p.desc.toLowerCase().includes(search);
-                return matchCat && matchSearch;
-            });
+            const filtered = filter === 'All' 
+                ? products 
+                : products.filter(p => p.category === filter);
 
             filtered.forEach(product => {
                 grid.innerHTML += `
                     <div class="product-card">
-                        <img src="${product.img}" alt="${product.name}" class="product-img">
-                        <div class="product-info">
-                            <span class="product-cat">${product.category}</span>
+                        <div>
+                            <img src="${product.image}" alt="${product.name}" class="product-img">
+                            <div class="product-cat">${product.category}</div>
                             <h3 class="product-title">${product.name}</h3>
-                            <p class="product-desc">${product.desc}</p>
-                            <div class="product-bottom">
-                                <span class="price">Rs. ${product.price.toLocaleString()}</span>
-                                <button class="add-btn" onclick="addToCart(${product.id})">+ Add</button>
-                            </div>
+                        </div>
+                        <div>
+                            <div class="product-price">Rs. ${product.price.toLocaleString()}</div>
+                            <button class="add-btn" onclick="addToCart(${product.id})">Add to Cart</button>
                         </div>
                     </div>
                 `;
             });
         }
 
-        function filterCategory(cat, btn) {
-            currentCategory = cat;
+        function filterProducts(category, btn) {
             document.querySelectorAll('.cat-btn').forEach(b => b.classList.remove('active'));
             btn.classList.add('active');
-            renderProducts();
-        }
-
-        function filterProducts() {
-            renderProducts();
+            renderProducts(category);
         }
 
         function addToCart(id) {
-            const existing = cart.find(item => item.id === id);
+            const item = products.find(p => p.id === id);
+            const existing = cart.find(c => c.id === id);
+
             if (existing) {
                 existing.qty += 1;
             } else {
-                const prod = products.find(p => p.id === id);
-                cart.push({ ...prod, qty: 1 });
+                cart.push({ ...item, qty: 1 });
             }
             updateCartUI();
         }
 
-        function updateQty(id, change) {
-            const item = cart.find(i => i.id === id);
-            if (!item) return;
-            item.qty += change;
-            if (item.qty <= 0) {
-                cart = cart.filter(i => i.id !== id);
-            }
+        function removeFromCart(id) {
+            cart = cart.filter(item => item.id !== id);
             updateCartUI();
         }
 
         function updateCartUI() {
-            const count = cart.reduce((sum, item) => sum + item.qty, 0);
-            document.getElementById('cart-count').innerText = count;
+            const cartCount = document.getElementById('cartCount');
+            const cartItems = document.getElementById('cartItems');
+            const cartTotal = document.getElementById('cartTotal');
 
-            const cartItemsDiv = document.getElementById('cart-items');
-            cartItemsDiv.innerHTML = '';
-            let total = 0;
+            const totalQty = cart.reduce((sum, item) => sum + item.qty, 0);
+            cartCount.innerText = totalQty;
 
             if (cart.length === 0) {
-                cartItemsDiv.innerHTML = '<p style="color: #94a3b8; text-align:center;">Your cart is empty.</p>';
+                cartItems.innerHTML = '<p style="color: #94a3b8; text-align: center; padding: 1rem;">Your cart is empty.</p>';
+                cartTotal.innerText = '0';
+                return;
             }
 
+            let html = '';
+            let total = 0;
+
             cart.forEach(item => {
-                total += item.price * item.qty;
-                cartItemsDiv.innerHTML += `
+                const sub = item.price * item.qty;
+                total += sub;
+                html += `
                     <div class="cart-item">
-                        <div>
-                            <strong>${item.name}</strong><br>
-                            <small style="color:#00e676;">Rs. ${item.price.toLocaleString()} x ${item.qty}</small>
+                        <div class="cart-item-info">
+                            <h4>${item.name}</h4>
+                            <p>Rs. ${item.price.toLocaleString()} x ${item.qty} = Rs. ${sub.toLocaleString()}</p>
                         </div>
-                        <div class="qty-controls">
-                            <button onclick="updateQty(${item.id}, -1)">-</button>
-                            <span style="margin: 0 8px;">${item.qty}</span>
-                            <button onclick="updateQty(${item.id}, 1)">+</button>
-                        </div>
+                        <button class="remove-btn" onclick="removeFromCart(${item.id})">Remove</button>
                     </div>
                 `;
             });
 
-            document.getElementById('cart-total').innerText = total.toLocaleString();
+            cartItems.innerHTML = html;
+            cartTotal.innerText = total.toLocaleString();
         }
 
         function openCart() {
@@ -576,43 +559,54 @@
             document.getElementById('cartModal').style.display = 'none';
         }
 
+        function toggleBankDetails() {
+            const method = document.getElementById('paymentMethod').value;
+            const bankBox = document.getElementById('bankDetails');
+            bankBox.style.display = (method === 'Bank Transfer') ? 'block' : 'none';
+        }
+
         function checkoutWhatsApp() {
             if (cart.length === 0) {
-                alert("Please add at least one item to your cart!");
+                alert('Please add items to your cart first!');
                 return;
             }
 
             const name = document.getElementById('custName').value.trim();
-            const phone = document.getElementById('custPhone').value.trim();
             const address = document.getElementById('custAddress').value.trim();
-            const model = document.getElementById('custModel').value.trim();
+            const phone = document.getElementById('custPhone').value.trim();
+            const payment = document.getElementById('paymentMethod').value;
 
-            if (!name || !phone || !address) {
-                alert("Please fill in your Name, Phone Number, and Address.");
+            if (!name || !address || !phone) {
+                alert('Please fill in your Name, Address, and Phone Number.');
                 return;
             }
 
             let message = `*NEW ORDER - GAMING PLAZA*\n\n`;
-            let total = 0;
+            message += `*Items:*\n`;
 
-            cart.forEach((item, index) => {
+            let total = 0;
+            cart.forEach(item => {
                 const sub = item.price * item.qty;
                 total += sub;
-                message += `${index + 1}. ${item.name} (x${item.qty}) - Rs. ${sub.toLocaleString()}\n`;
+                message += `- ${item.name} (x${item.qty}) : Rs. ${sub.toLocaleString()}\n`;
             });
 
             message += `\n*Total Amount:* Rs. ${total.toLocaleString()}\n`;
-            message += `--------------------------\n`;
+            message += `*Payment Method:* ${payment}\n\n`;
             message += `*Customer Details:*\n`;
             message += `Name: ${name}\n`;
-            message += `Phone: ${phone}\n`;
             message += `Address: ${address}\n`;
-            if (model) message += `Phone Model: ${model}\n`;
+            message += `Phone: ${phone}\n`;
 
-            const url = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(message)}`;
-            window.open(url, '_blank');
+            const whatsappNumber = "94769039472";
+            const url = `https://wa.me/${whatsappNumber}?text=${encodeURIComponent(message)}`;
+            const opened = window.open(url, '_blank', 'noopener,noreferrer');
+            if (!opened) {
+                window.location.href = url;
+            }
         }
 
+        applyBankConfig();
         renderProducts();
     </script>
 </body>
