@@ -704,7 +704,32 @@
             const url = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(message)}`;
             window.open(url, '_blank');
         }
+        let selectedBrand = 'All';
 
+function toggleBrandMenu(e) {
+    e.stopPropagation();
+    document.getElementById('brandMenu').classList.toggle('open');
+}
+
+function toggleBrandSub(id) {
+    document.querySelectorAll('.brand-sub').forEach(el => {
+        if (el.id === id) el.classList.toggle('open');
+        else el.classList.remove('open');
+    });
+}
+
+function filterBrandPart(brand, part) {
+    selectedBrand = brand;
+    currentCategory = part;
+    document.getElementById('brandMenu').classList.remove('open');
+    renderProducts();
+}
+
+document.addEventListener('click', () => {
+    const menu = document.getElementById('brandMenu');
+    if (menu) menu.classList.remove('open');
+});
+        
         renderProducts();
     </script>
 </body>
