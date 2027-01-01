@@ -361,6 +361,70 @@
     </section>
 
     <div class="controls">
+        <div class="search-wrapper">
+    <button type="button" class="menu-btn" onclick="toggleBrandMenu(event)">☰</button>
+    <input type="text" class="search-box" id="searchInput" placeholder="Search phone accessories..." onkeyup="filterProducts()">
+
+    <div class="brand-menu" id="brandMenu" onclick="event.stopPropagation()">
+        <div class="brand-group">
+            <button type="button" class="brand-btn-item" onclick="toggleBrandSub('sub-apple')">Apple ▾</button>
+            <div class="brand-sub" id="sub-apple">
+                <button type="button" onclick="filterBrandPart('Apple', 'Back Covers')">Back Covers</button>
+                <button type="button" onclick="filterBrandPart('Apple', 'Display')">Display</button>
+                <button type="button" onclick="filterBrandPart('Apple', 'Tempered Glass')">Tempered Glass</button>
+            </div>
+        </div>
+        <div class="brand-group">
+            <button type="button" class="brand-btn-item" onclick="toggleBrandSub('sub-samsung')">Samsung ▾</button>
+            <div class="brand-sub" id="sub-samsung">
+                <button type="button" onclick="filterBrandPart('Samsung', 'Back Covers')">Back Covers</button>
+                <button type="button" onclick="filterBrandPart('Samsung', 'Display')">Display</button>
+                <button type="button" onclick="filterBrandPart('Samsung', 'Tempered Glass')">Tempered Glass</button>
+            </div>
+        </div>
+        <div class="brand-group">
+            <button type="button" class="brand-btn-item" onclick="toggleBrandSub('sub-xiaomi')">Xiaomi ▾</button>
+            <div class="brand-sub" id="sub-xiaomi">
+                <button type="button" onclick="filterBrandPart('Xiaomi', 'Back Covers')">Back Covers</button>
+                <button type="button" onclick="filterBrandPart('Xiaomi', 'Display')">Display</button>
+                <button type="button" onclick="filterBrandPart('Xiaomi', 'Tempered Glass')">Tempered Glass</button>
+            </div>
+        </div>
+        <div class="brand-group">
+            <button type="button" class="brand-btn-item" onclick="toggleBrandSub('sub-vivo')">Vivo ▾</button>
+            <div class="brand-sub" id="sub-vivo">
+                <button type="button" onclick="filterBrandPart('Vivo', 'Back Covers')">Back Covers</button>
+                <button type="button" onclick="filterBrandPart('Vivo', 'Display')">Display</button>
+                <button type="button" onclick="filterBrandPart('Vivo', 'Tempered Glass')">Tempered Glass</button>
+            </div>
+        </div>
+        <div class="brand-group">
+            <button type="button" class="brand-btn-item" onclick="toggleBrandSub('sub-oppo')">Oppo ▾</button>
+            <div class="brand-sub" id="sub-oppo">
+                <button type="button" onclick="filterBrandPart('Oppo', 'Back Covers')">Back Covers</button>
+                <button type="button" onclick="filterBrandPart('Oppo', 'Display')">Display</button>
+                <button type="button" onclick="filterBrandPart('Oppo', 'Tempered Glass')">Tempered Glass</button>
+            </div>
+        </div>
+        <div class="brand-group">
+            <button type="button" class="brand-btn-item" onclick="toggleBrandSub('sub-honor')">Honor ▾</button>
+            <div class="brand-sub" id="sub-honor">
+                <button type="button" onclick="filterBrandPart('Honor', 'Back Covers')">Back Covers</button>
+                <button type="button" onclick="filterBrandPart('Honor', 'Display')">Display</button>
+                <button type="button" onclick="filterBrandPart('Honor', 'Tempered Glass')">Tempered Glass</button>
+            </div>
+        </div>
+        <div class="brand-group">
+            <button type="button" class="brand-btn-item" onclick="toggleBrandSub('sub-pixel')">Google Pixel ▾</button>
+            <div class="brand-sub" id="sub-pixel">
+                <button type="button" onclick="filterBrandPart('Google Pixel', 'Back Covers')">Back Covers</button>
+                <button type="button" onclick="filterBrandPart('Google Pixel', 'Display')">Display</button>
+                <button type="button" onclick="filterBrandPart('Google Pixel', 'Tempered Glass')">Tempered Glass</button>
+            </div>
+        </div>
+    </div>
+</div>
+
         <input type="text" class="search-box" id="searchInput" placeholder="Search phone accessories..." onkeyup="filterProducts()">
         <div class="categories">
             <button class="cat-btn active" onclick="filterCategory('All', this)">All</button>
